@@ -8,6 +8,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserResponseDto {
-    private String password;
-    private boolean isFaculty;
+   private long id;
+    private String name;
+    private Boolean isFaculty;
+    private long followerCount; // New field
+    private long followingCount; // New field
+    private Boolean isFirstLogin;
 }

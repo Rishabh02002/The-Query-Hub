@@ -11,5 +11,5 @@ import com.github.Rishabh02002.QueryHub.entities.Admin;
 public interface AdminRepository extends JpaRepository<Admin, Long>{
 
     public Optional<Admin> findByInstituteIdAndPassword(String instituteId, String password);
-
+    Optional<Admin> findByInstituteId(String instituteId);
 }

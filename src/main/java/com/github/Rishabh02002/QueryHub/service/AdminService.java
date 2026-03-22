@@ -3,7 +3,6 @@ package com.github.Rishabh02002.QueryHub.service;
 import java.util.Optional;
 
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.github.Rishabh02002.QueryHub.Model.AdminDto;
@@ -21,21 +20,37 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AdminService {
 
-    @Autowired
     private final AdminRepository adminRepository;
-    @Autowired
     private final ModelMapper modelMapper;
 
+   
     @Transactional
     public AdminResponseDto saveAdmin(AdminDto adminDto) {
-        Admin admin = Admin.builder().name(adminDto.getName()).password(adminDto.getPassword())
-                .instituteId(adminDto.getInstituteId()).build();
-        return modelMapper.map(adminRepository.save(admin), AdminResponseDto.class);
+     
+        Admin admin = Admin.builder()
+                .name(adminDto.getName())
+                .instituteId(adminDto.getInstituteId())
+                .password(adminDto.getPassword()) 
+                .build();
+
+        Admin savedAdmin = adminRepository.save(admin);
+
+        
+        return modelMapper.map(savedAdmin, AdminResponseDto.class);
     }
 
-    public Optional<AdminResponseDto> getAdmin(LoginDto loginDto) {
-        Optional<Admin> adminOp = adminRepository.findByInstituteIdAndPassword(loginDto.getInstituteId(), loginDto.getPassword());
-        return adminOp.map(admin -> modelMapper.map(admin, AdminResponseDto.class));
+    
+    public Optional<AdminResponseDto> login(LoginDto loginDto) {
+        return adminRepository.findByInstituteIdAndPassword(
+                loginDto.getInstituteId(),
+                loginDto.getPassword()).map(admin -> modelMapper.map(admin, AdminResponseDto.class));
+    }
+
+    
+    public AdminResponseDto getAdminById(Long id) {
+        Admin admin = adminRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Admin not found with ID: " + id));
+        return modelMapper.map(admin, AdminResponseDto.class);
     }
 
 }
